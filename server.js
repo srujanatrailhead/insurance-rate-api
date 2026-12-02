@@ -8,14 +8,14 @@ app.get('/', (req, res) => {
 });
 
 const planRates = {
-    'PLN1001': 210,
-    'PLN1002': 235,
-    'PLN1003': 260,
-    'PLN1004': 280,
-    'PLN1005': 300,
-    'PLN1011': 390,
-    'PLN1012': 420,
-    'PLN1013': 450
+  "PLN-YTH-STR": 142.00,
+  "PLN-BRZ-ESS": 189.00,
+  "PLN-SLV-MW": 259.00,
+  "PLN-SLV-PLUS": 284.00,
+  "PLN-GLD-PRM": 362.00,
+  "PLN-PLT-ELT": 512.00,
+  "PLN-MED-ADV": 29.00,
+  "PLN-MED-SUPG": 168.00
 };
 
 app.get('/rate', (req, res) => {
