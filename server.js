@@ -39,6 +39,11 @@ app.get('/rate', (req, res) => {
 
 });
 
+app.get('/list', (req, res) => {
+    res.json(planRates);
+
+});
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
