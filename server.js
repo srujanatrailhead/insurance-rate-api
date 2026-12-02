@@ -7,30 +7,32 @@ app.get('/', (req, res) => {
     res.send('Insurance Rating API Running');
 });
 
+const planRates = {
+    'PLN1001': 210,
+    'PLN1002': 235,
+    'PLN1003': 260,
+    'PLN1004': 280,
+    'PLN1005': 300,
+    'PLN1011': 390,
+    'PLN1012': 420,
+    'PLN1013': 450
+};
+
 app.get('/rate', (req, res) => {
 
     const age = parseInt(req.query.age || 18);
-    const zipcode = req.query.zipcode || '';
-    const plan = req.query.plan || '';
+    const planId = req.query.planId;
 
-    let premium = 200;
+    let premium = planRates[planId] || 250;
 
-    if(age > 40)
-        premium += 50;
+    if(age > 50)
+        premium += 40;
 
-    if(age > 60)
-        premium += 100;
-
-    if(plan.includes('Senior'))
-        premium += 75;
-
-    if(zipcode.startsWith('75'))
-        premium += 25;
+    if(age > 65)
+        premium += 90;
 
     res.json({
-        age,
-        zipcode,
-        plan,
+        planId,
         monthlyPremium: premium,
         annualPremium: premium * 12
     });
